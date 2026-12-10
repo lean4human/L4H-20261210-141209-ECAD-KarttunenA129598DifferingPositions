@@ -24,6 +24,30 @@
           "value": "该猜想试图仅凭下标的素因子，刻画显式素因子公式与最小正 gcd–欧拉函数原像取值不同的所有位置。"
         }
       },
+      "review": {
+        "boundary_cases": "OEIS indexing starts at one. At one, a(1)=2 and b(1)=1, and A089966 contains one. The factor-list and empty-preimage defaults make the Lean definitions total.",
+        "correspondence": {
+          "conclusion": "At each such index, the A129598 and A050399 values differ if and only if the index belongs to A089966.",
+          "correspondence": "The exact positions become a Lean biconditional, and the right side expands to equality with a natural number remainder. Every definition used by this equivalence appears in the frozen Target.lean.",
+          "definitions": "A129598 uses n times its greatest prime factor for n>1. A050399 takes the least positive preimage under gcd with the totient. A089966 compares the distinct-factor count with the greatest factor modulo the least.",
+          "hypotheses": "The source uses positive OEIS indices. The frozen target quantifies over every natural n with 1 < n, and the preimage variable is constrained to be a positive natural number.",
+          "reviewer": "site-review-wsqnkaf408afNnh3wsEQUo0PKDTxO0M0pMJJPn532lg",
+          "scope": "The review concerns the first COMMENTS conjecture and its initial-index explanation. Conjecture 2 on divisibility has its own proved entry and contributes existence of positive preimages.",
+          "source_statement": "The first conjecture in A129598 COMMENTS reads “Conjecture: differs from A050399 at the positions given by A089966.” The same comment links the definitions of A050399 and A089966."
+        },
+        "dependencies": "The frozen file imports Mathlib. A129598 NAME, OFFSET and FORMULA and its COMMENTS links supply the source definitions. The fixed TrureTuring claim and result are cited for the separate proof submission.",
+        "domains": "The index n and preimage m are natural numbers. The comparison ranges over n>1 and the least-preimage test uses m>0.",
+        "evidence": {
+          "audit_sha256": "ada1a4dbaab9a5b98966d37e3bcf9db5df2ed1bee6266f082cc4d118219135b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "457b3882b158939d5ccbd4e89ed17fae319153fd5a0305ad95f741be702addbf"
+        },
+        "nonvacuity": "There are natural indices greater than one. The independent proved existence result supplies positive preimages there. The upstream refutation uses the specific positive preimage 900 at 60.",
+        "preparer": "site-publication-ac95ee04c84c52433b4fca9104e0e80458e8d172",
+        "reviewer": "site-review-wsqnkaf408afNnh3wsEQUo0PKDTxO0M0pMJJPn532lg",
+        "source_sha256": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d",
+        "target_digest": "19f6045d2152093452a46f2d4983d849f28138748e74b730c2c53d1763c92f27"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "ac95ee04c84c52433b4fca9104e0e80458e8d172",
         "sha256": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "19f6045d2152093452a46f2d4983d849f28138748e74b730c2c53d1763c92f27"
     }
   }

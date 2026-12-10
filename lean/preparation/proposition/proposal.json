@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n>1$,",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $g(m)=\\gcd(m,\\varphi(m))$",
+      "id": "gcd-totient",
+      "lean_fragment": "Nat.gcd m (Nat.totient m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)=nP^+(n)$, the A129598 term for $n>1$.",
+      "id": "a129598-value",
+      "lean_fragment": "n * A129598Position.greatestPrimeFactor n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The A050399 term $b(n)$ is the least positive integer $m$ such that $g(m)=n$. The Lean definition assigns $0$ if the set of positive preimages is empty.",
+      "id": "least-preimage",
+      "lean_fragment": "exact if h : ∃ m : ℕ, 0 < m ∧ A129598Position.g m = n then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A089966 contains $1$ and precisely the integers $n>1$ satisfying the displayed prime-factor condition.",
+      "id": "a089966-membership",
+      "lean_fragment": "n = 1 ∨\n    (0 < n ∧ n.primeFactors.card = A129598Position.greatestPrimeFactor n % n.minFac)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\ne b(n) \\quad\\Longleftrightarrow\\quad \\omega(n)=P^+(n)\\bmod P^-(n)\n\\qquad (n>1).\n$$",
+      "id": "differing-positions",
+      "lean_fragment": "((A129598Position.a n ≠ A129598Position.b n) ↔ A129598Position.inA089966 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=1$, $a(1)=2$ and $b(1)=1$, so the biconditional already holds there.",
+      "id": "initial-index",
+      "lean_fragment": "if n = 1 then 2 else n * A129598Position.greatestPrimeFactor n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac95ee04c84c52433b4fca9104e0e80458e8d172",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition expresses the exact-position conjecture as a universal biconditional. The cited TrureTuring declaration gives a discrepancy at 60 outside A089966.",
+      "credit": "Antti Karttunen posed the conjecture in OEIS A129598. A050399 and A089966 supply the comparison and membership definitions. TrureTuring supplied the cited Lean refutation.",
+      "motivation": "The conjecture seeks to identify every index where an explicit prime-factor formula differs from a least positive gcd–totient preimage.",
+      "statement": "For every integer $n>1$, do OEIS A129598 and A050399 differ at index $n$ if and only if $n$ belongs to A089966? In the notation below, the conjecture is\n$$\na(n)\\ne b(n) \\quad\\Longleftrightarrow\\quad \\omega(n)=P^+(n)\\bmod P^-(n)\n\\qquad (n>1).\n$$",
+      "title": "Karttunen’s conjecture on the differing positions of OEIS A129598 and A050399"
+    },
+    "zh": {
+      "contribution": "冻结命题把位置刻画写成全称双向命题。所引 TrureTuring 声明给出反例 60，该处两数列取值不同，且 60 不属于 A089966。",
+      "credit": "Antti Karttunen 在 OEIS A129598 提出猜想。A050399 和 A089966 给出比较数列和归属条件，所引 Lean 否证来自 TrureTuring。",
+      "motivation": "原题想仅凭下标的素因子，刻画显式乘积与最小正 gcd–欧拉函数原像的取值在哪些位置不同。",
+      "statement": "对每个整数 $n>1$，OEIS A129598 与 A050399 在第 $n$ 项不同，是否当且仅当 $n$ 属于 A089966？用下文的记号，猜想为\n$$\na(n)\\ne b(n) \\quad\\Longleftrightarrow\\quad \\omega(n)=P^+(n)\\bmod P^-(n)\n\\qquad (n>1).\n$$",
+      "title": "Karttunen 关于 OEIS A129598 与 A050399 不同项位置的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141209-ECAD-KarttunenA129598DifferingPositions",
+  "review_scope": {
+    "boundary_cases": "OEIS indexing starts at one. At one, a(1)=2 and b(1)=1, and A089966 contains one. The factor-list and empty-preimage defaults make the Lean definitions total.",
+    "correspondence": {
+      "conclusion": "At each such index, the A129598 and A050399 values differ if and only if the index belongs to A089966.",
+      "correspondence": "The exact positions become a Lean biconditional, and the right side expands to equality with a natural number remainder. Every definition used by this equivalence appears in the frozen Target.lean.",
+      "definitions": "A129598 uses n times its greatest prime factor for n>1. A050399 takes the least positive preimage under gcd with the totient. A089966 compares the distinct-factor count with the greatest factor modulo the least.",
+      "hypotheses": "The source uses positive OEIS indices. The frozen target quantifies over every natural n with 1 < n, and the preimage variable is constrained to be a positive natural number.",
+      "reviewer": "site-review-wsqnkaf408afNnh3wsEQUo0PKDTxO0M0pMJJPn532lg",
+      "scope": "The review concerns the first COMMENTS conjecture and its initial-index explanation. Conjecture 2 on divisibility has its own proved entry and contributes existence of positive preimages.",
+      "source_statement": "The first conjecture in A129598 COMMENTS reads “Conjecture: differs from A050399 at the positions given by A089966.” The same comment links the definitions of A050399 and A089966."
+    },
+    "dependencies": "The frozen file imports Mathlib. A129598 NAME, OFFSET and FORMULA and its COMMENTS links supply the source definitions. The fixed TrureTuring claim and result are cited for the separate proof submission.",
+    "domains": "The index n and preimage m are natural numbers. The comparison ranges over n>1 and the least-preimage test uses m>0.",
+    "nonvacuity": "There are natural indices greater than one. The independent proved existence result supplies positive preimages there. The upstream refutation uses the specific positive preimage 900 at 60.",
+    "preparer": "site-publication-ac95ee04c84c52433b4fca9104e0e80458e8d172",
+    "reviewer": "site-review-wsqnkaf408afNnh3wsEQUo0PKDTxO0M0pMJJPn532lg",
+    "source_sha256": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d",
+    "target_digest": "19f6045d2152093452a46f2d4983d849f28138748e74b730c2c53d1763c92f27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "COMMENTS (%C), the opening conjecture, “Conjecture: differs from A050399 at the positions given by A089966.” See NAME (%N), OFFSET (%O) and FORMULA (%F) for A129598.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen posed the conjecture in OEIS A129598. The fixed TrureTuring theorem refutes the biconditional at index 60, where the two terms differ even though the index is outside A089966.",
+    "revision": "ac95ee04c84c52433b4fca9104e0e80458e8d172",
+    "sha256": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d"
+  },
+  "source_digest": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d",
+  "sources": {
+    "README.md": {
+      "sha256": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The gcd of a natural number and its Euler totient. -/\ndef A129598Position.g (m : ℕ) : ℕ :=\n  Nat.gcd m (Nat.totient m)\n\n/-- The greatest prime factor, with fallback zero for an empty factor list. -/\ndef A129598Position.greatestPrimeFactor (n : ℕ) : ℕ :=\n  n.primeFactorsList.getLastD 0\n\n/-- OEIS A129598, with initial value two. -/\ndef A129598Position.a (n : ℕ) : ℕ :=\n  if n = 1 then 2 else n * A129598Position.greatestPrimeFactor n\n\n/-- OEIS A050399 as a least positive preimage, with fallback zero. -/\nnoncomputable def A129598Position.b (n : ℕ) : ℕ := by\n  classical\n  exact if h : ∃ m : ℕ, 0 < m ∧ A129598Position.g m = n then Nat.find h else 0\n\n/-- Membership in OEIS A089966. -/\ndef A129598Position.inA089966 (n : ℕ) : Prop :=\n  n = 1 ∨\n    (0 < n ∧ n.primeFactors.card = A129598Position.greatestPrimeFactor n % n.minFac)\n\n/-- Karttunen's conjecture on the positions at which A129598 and A050399 differ. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → ((A129598Position.a n ≠ A129598Position.b n) ↔ A129598Position.inA089966 n)\n",
+    "state": "preparing",
+    "target_digest": "19f6045d2152093452a46f2d4983d849f28138748e74b730c2c53d1763c92f27"
+  },
+  "target_id": "proposition"
+}

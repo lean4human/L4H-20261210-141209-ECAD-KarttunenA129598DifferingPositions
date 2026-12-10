@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is outside the OEIS indexing. The first index satisfies the characterization separately because the values are two and one and A089966 contains one.",
+      "clause": "index-domain",
+      "conclusion": "For each index in this domain the implication requires the entire biconditional concerning discrepancy and membership.",
+      "definitions": "The OFFSET field starts the OEIS sequences at one. The proposition uses the ordinary sequence index as a natural number.",
+      "dependencies": "The domain uses Mathlib natural number order. The OEIS OFFSET and the initial values justify the scope of the frozen proposition.",
+      "hypotheses": "The bound is the strict comparison 1 < n. It carries no primality, divisibility or other arithmetic restriction on n.",
+      "nonvacuity": "The hypothesis holds at two and at arbitrarily large natural indices. It defines a nonempty domain for the universal statement.",
+      "quantifiers": "The quantifier ranges over every natural-number index greater than one, exactly the integers greater than one in the displayed question.",
+      "scope_and_credit": "The source is the first conjecture in Antti Karttunen’s A129598 COMMENTS. The strict bound agrees with the fixed TrureTuring claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The total natural-number operation has a value at zero. The positive-witness predicate excludes zero when defining A050399.",
+      "clause": "gcd-totient",
+      "conclusion": "Evaluating g at m gives the value used in the equation g(m)=n for A050399. Commutativity of gcd identifies the argument orders in Lean and OEIS.",
+      "definitions": "Euler’s totient is Nat.totient and the greatest common divisor is Nat.gcd. Their composition takes m and its own totient as the two arguments.",
+      "dependencies": "The linked A050399 name identifies the gcd-totient map with A009195. The target uses the corresponding Mathlib operations.",
+      "hypotheses": "The definition of g takes any natural m. The condition 0 < m is imposed on a witness in the preimage definition.",
+      "nonvacuity": "The least-preimage predicate can have witnesses. In particular g(1)=1 under the natural-number totient convention.",
+      "quantifiers": "The function g is defined on every natural m. The least-preimage definition quantifies over positive arguments of g.",
+      "scope_and_credit": "Christian G. Bower’s A050399 supplies this definition through Karttunen’s cross-reference. It is a dependency of the first conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=1 branch gives two as in the entry. The fallback for an empty factor list does not enter the product on the quantified domain.",
+      "clause": "a129598-value",
+      "conclusion": "The product agrees with the OEIS formula for n at least two. The entry uses the greatest prime factor of 2n, which agrees with that of n in this range.",
+      "definitions": "The last member of the increasing prime factor list gives the greatest prime factor. The formula multiplies it by the index n.",
+      "dependencies": "The saved A129598 NAME, FORMULA and linked A253560 specify the product. The Lean factor list supplies its greatest factor.",
+      "hypotheses": "For n greater than one the prime factor list is nonempty. The product branch is selected at every such index.",
+      "nonvacuity": "For example, a positive index greater than one always has a prime divisor, so its formula uses an actual prime factor.",
+      "quantifiers": "The product formula applies at each integer index n greater than one, with the initial term assigned separately at one.",
+      "scope_and_credit": "This definition belongs to Karttunen’s A129598 entry and occurs in both recorded conjectures. This clause fixes only the sequence value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1, m=1 is the least positive witness. For n>1 the separately accepted Conjecture 2 result supplies existence, so the default is unused on the problem domain.",
+      "clause": "least-preimage",
+      "conclusion": "With a positive preimage, Lean returns its least positive representative. The empty branch implements the zero value explicitly disclosed in the frozen manuscript.",
+      "definitions": "The preimage equation uses g(m) equal to n. Nat.find implements minimum under the natural-number order on the witnesses.",
+      "dependencies": "A050399 supplies the minimization problem. Lean uses Nat.find and classical decidability, and the separate Conjecture 2 proof justifies existence on the domain.",
+      "hypotheses": "Positivity is required of m as well as the gcd-totient equation. Classical decidability selects the existence branch in this total definition.",
+      "nonvacuity": "The known existence result for the independent conjecture and the fixed witness 900 at 60 both confirm that the intended positive-preimage branch is meaningful.",
+      "quantifiers": "For each n the existential test ranges over all natural m with 0 < m, and Nat.find selects the least witness of the conjunction.",
+      "scope_and_credit": "The initial definition is credited to the cited OEIS entry. The first conjecture compares the least value with a(n), while Conjecture 2 asks about divisibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index belongs by the explicit n=1 disjunct. At a prime power greater than one the count is one and the remainder is zero.",
+      "clause": "a089966-membership",
+      "conclusion": "The membership condition is equality of the distinct-factor count and the remainder of the greatest factor modulo the least factor, in that order.",
+      "definitions": "Nat.primeFactors.card counts distinct prime factors. The greatest factor is the dividend of the remainder and minFac supplies the least prime factor as divisor.",
+      "dependencies": "The linked A089966 name gives omega, gpf and lpf in that order. The target uses Mathlib factorization and natural number remainder.",
+      "hypotheses": "On n>1, n is positive and its greatest and least prime factors are defined. The positivity guard prevents zero from entering the arithmetic branch.",
+      "nonvacuity": "The definition gives a proper membership test. The source and the fixed declaration supply indices on which the condition is meaningful.",
+      "quantifiers": "For each natural index the predicate gives membership at one or by the arithmetic test on positive n, which is the operative branch for n>1.",
+      "scope_and_credit": "A089966 supplies the right-hand predicate. The OEIS example list stays in the historical citation and the fixed TrureTuring witness uses 60.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison at one already satisfies the biconditional. The quantifier includes the index 60 used by the fixed refutation.",
+      "clause": "differing-positions",
+      "conclusion": "A discrepancy implies membership and membership implies a discrepancy. This is the exact-position characterization asked by the source.",
+      "definitions": "The left side compares the OEIS terms with inequality. The right side is A089966 membership expanded using the prime-factor remainder formula.",
+      "dependencies": "Both sides use the earlier local definitions in Target.lean. The fixed upstream claim has the same definition bodies and outer biconditional.",
+      "hypotheses": "The biconditional uses the ambient condition 1 < n to interpret the positive arithmetic branch of the membership predicate.",
+      "nonvacuity": "The fixed TrureTuring result uses an actual discrepancy at 60 outside A089966 and thereby falsifies the discrepancy-implies-membership direction at that index.",
+      "quantifiers": "At every index greater than one the required statement is a biconditional, so each direction is quantified over the same domain.",
+      "scope_and_credit": "Karttunen posed the biconditional in the opening OEIS comment. TrureTuring’s fixed result refutes it in full via its forward implication at 60.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the first OEIS index. The target has no condition at zero, which lies outside the source domain.",
+      "clause": "initial-index",
+      "conclusion": "Both sides of the differing-position biconditional are true at one, justifying its exclusion from the universal proof obligation.",
+      "definitions": "The first branch gives a(1)=2, the least positive preimage of one gives b(1)=1 and the membership predicate explicitly includes one.",
+      "dependencies": "The initial value is anchored in the A129598 FORMULA field. The least positive preimage and membership definitions give the other initial values.",
+      "hypotheses": "At index one, the separate a branch is selected and the preimage set is inhabited by one with totient and gcd both equal to one.",
+      "nonvacuity": "The first term inequality is witnessed by the values two and one, and the membership follows from the first disjunct.",
+      "quantifiers": "The boundary explanation concerns the single sequence index one. The universal Lean proposition covers every remaining positive index.",
+      "scope_and_credit": "The frozen scope records this boundary case for the first conjecture. The argument is independent of the separate divisibility conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "457b3882b158939d5ccbd4e89ed17fae319153fd5a0305ad95f741be702addbf",
+  "repository": "lean4human/L4H-20261210-141209-ECAD-KarttunenA129598DifferingPositions",
+  "reviewer_operation": "site-review-wsqnkaf408afNnh3wsEQUo0PKDTxO0M0pMJJPn532lg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the first COMMENTS conjecture, the linked definitions and the initial index against the complete saved text, the decoded bilingual statements and assumptions, and the frozen README and Lean target. The clauses cover the index domain, gcd–totient map, A129598 product, least positive A050399 preimage, A089966 predicate, both directions and the initial-index justification. Conjecture 2 is a separate assertion with its own proved entry. The cited TrureTuring result refutes the first conjecture at 60, and the archived discrepancy in the historical example list at 30 is documented in the dossier.",
+  "source_digest": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d",
+  "target_id": "proposition"
+}
