@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141209-ECAD-KarttunenA129598DifferingPositions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n>1$, do OEIS A129598 and A050399 differ at index $n$ if and only if $n$ belongs to A089966? In the notation below, the conjecture is\n$$\na(n)\\ne b(n) \\quad\\Longleftrightarrow\\quad \\omega(n)=P^+(n)\\bmod P^-(n)\n\\qquad (n>1).\n$$",
+          "title": "Karttunen’s conjecture on the differing positions of OEIS A129598 and A050399",
+          "value": "The conjecture would characterize every discrepancy between an explicit prime-factor formula and the least positive gcd–totient preimage using only the prime factors of the index."
+        },
+        "zh": {
+          "statement": "对每个整数 $n>1$，OEIS A129598 与 A050399 在第 $n$ 项不同，是否当且仅当 $n$ 属于 A089966？用下文的记号，猜想为\n$$\na(n)\\ne b(n) \\quad\\Longleftrightarrow\\quad \\omega(n)=P^+(n)\\bmod P^-(n)\n\\qquad (n>1).\n$$",
+          "title": "Karttunen 关于 OEIS A129598 与 A050399 不同项位置的猜想",
+          "value": "该猜想试图仅凭下标的素因子，刻画显式素因子公式与最小正 gcd–欧拉函数原像取值不同的所有位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "COMMENTS (%C), the opening conjecture, “Conjecture: differs from A050399 at the positions given by A089966.” See NAME (%N), OFFSET (%O) and FORMULA (%F) for A129598.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen posed the conjecture in OEIS A129598. The fixed TrureTuring theorem refutes the biconditional at index 60, where the two terms differ even though the index is outside A089966.",
+        "revision": "ac95ee04c84c52433b4fca9104e0e80458e8d172",
+        "sha256": "719360ed888a68bdc2c9aad8216b9b509b04ec1aff7cfd5115b6c7ca7aac285d"
+      },
+      "state": "preparing",
+      "target_digest": "19f6045d2152093452a46f2d4983d849f28138748e74b730c2c53d1763c92f27"
+    }
+  }
 }
